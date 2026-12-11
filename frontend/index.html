@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaBank — Mobile Banking & UPI Demo</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="viewport-bg">
+    <div class="phone-shell" id="app-shell">
+      <!-- Top Status / Brand Bar -->
+      <header class="top-bar">
+        <div class="brand-pill">
+          <span class="brand-dot"></span>
+          <span>NovaBank</span>
+        </div>
+        <span class="demo-badge">SIMULATED DEMO</span>
+      </header>
+
+      <!-- LOGIN VIEW -->
+      <section id="view-login" class="view active">
+        <div class="auth-card">
+          <div class="auth-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 18h20M12 3l10 5H2l10-5z" />
+            </svg>
+          </div>
+          <h1>Welcome Back</h1>
+          <p class="subtitle">Log in to manage your NovaBank account</p>
+
+          <form id="login-form" class="form-stack">
+            <label class="field">
+              <span>Email Address</span>
+              <input type="email" id="login-email" value="rahul@demo.com" placeholder="rahul@demo.com" required />
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input type="password" id="login-password" value="password123" placeholder="Enter password" required />
+            </label>
+
+            <div class="row-end">
+              <button type="button" class="link-btn" id="btn-open-demo">Demo Accounts Quick Fill</button>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">LOG IN</button>
+          </form>
+
+          <button type="button" class="btn btn-ghost btn-block" id="btn-go-register">
+            Don't have an account? Create New Account
+          </button>
+        </div>
+      </section>
+
+      <!-- REGISTER VIEW -->
+      <section id="view-register" class="view">
+        <div class="auth-card">
+          <h1>Create Account</h1>
+          <p class="subtitle">Join NovaBank in seconds</p>
+
+          <form id="register-form" class="form-stack">
+            <label class="field">
+              <span>Full Name</span>
+              <input type="text" id="reg-name" placeholder="e.g. Ananya Verma" required minlength="2" />
+            </label>
+            <label class="field">
+              <span>Email Address</span>
+              <input type="email" id="reg-email" placeholder="ananya@example.com" required />
+            </label>
+            <label class="field">
+              <span>Phone Number</span>
+              <input type="tel" id="reg-phone" placeholder="9876543210" required />
+            </label>
+            <label class="field">
+              <span>Password (min 6 chars)</span>
+              <input type="password" id="reg-password" placeholder="••••••" required minlength="6" />
+            </label>
+            <label class="field">
+              <span>Confirm Password</span>
+              <input type="password" id="reg-confirm-password" placeholder="••••••" required minlength="6" />
+            </label>
+            <label class="field">
+              <span>Custom UPI Handle (optional)</span>
+              <div class="upi-input-wrap">
+                <input type="text" id="reg-upi-suffix" placeholder="ananya" />
+                <span class="upi-suffix-tag">@novabank</span>
+              </div>
+              <small class="hint">Leave blank to auto-generate from email</small>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-block">REGISTER</button>
+          </form>
+
+          <button type="button" class="btn btn-ghost btn-block" id="btn-go-login">
+            Already have an account? Log In
+          </button>
+        </div>
+      </section>
+
+      <!-- MAIN DASHBOARD SHELL -->
+      <section id="view-main" class="view main-shell">
+        <div class="tab-content-area">
+          <!-- TAB: HOME -->
+          <div id="tab-home" class="tab-panel active">
+            <div class="home-header">
+              <div>
+                <h2 id="home-greeting">Hello, User</h2>
+                <p class="muted">Welcome to NovaBank</p>
+              </div>
+              <button type="button" class="icon-btn" id="btn-refresh-home" title="Refresh balance and transactions">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 4v6h-6M1 20v-6h6" />
+                  <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="balance-card">
+              <div class="balance-top">
+                <span class="balance-label">Account Balance</span>
+                <button type="button" class="icon-btn icon-btn-light" id="btn-toggle-balance" title="Show/Hide Balance">
+                  <svg id="eye-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+              <div class="balance-amount" id="home-balance">₹0.00</div>
+              <div class="balance-meta">
+                <span id="home-acc-num">Acc: -</span>
+                <span id="home-upi-id">-</span>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <h3>Quick Actions</h3>
+            </div>
+            <div class="quick-grid">
+              <button type="button" class="quick-card" data-switch-tab="tab-send">
+                <span class="quick-icon blue">↗</span>
+                <span>Send</span>
+              </button>
+              <button type="button" class="quick-card" data-switch-tab="tab-receive">
+                <span class="quick-icon green">⊞</span>
+                <span>Receive</span>
+              </button>
+              <button type="button" class="quick-card" id="btn-open-deposit">
+                <span class="quick-icon amber">+</span>
+                <span>Deposit</span>
+              </button>
+              <button type="button" class="quick-card" id="btn-open-withdraw">
+                <span class="quick-icon red">−</span>
+                <span>Withdraw</span>
+              </button>
+            </div>
+
+            <div class="section-head">
+              <h3>Recent Transactions</h3>
+              <button type="button" class="link-btn" data-switch-tab="tab-history">View All</button>
+            </div>
+            <div id="recent-tx-list" class="tx-list"></div>
+          </div>
+
+          <!-- TAB: SEND / UPI PAY -->
+          <div id="tab-send" class="tab-panel">
+            <h2>Send / Pay Money</h2>
+            <p class="muted mb-12">Pay via UPI ID, Account No., Phone, or Email</p>
+
+            <div class="card">
+              <div class="field">
+                <span>Receiver Identifier</span>
+                <div class="input-action-row">
+                  <input type="text" id="send-receiver" placeholder="priya@novabank / phone / email / acc no." />
+                  <button type="button" class="btn btn-secondary" id="btn-check-upi">CHECK</button>
+                </div>
+                <div id="upi-check-status" class="status-line"></div>
+              </div>
+
+              <label class="field">
+                <span>Amount (₹)</span>
+                <input type="number" id="send-amount" step="0.01" min="0.01" placeholder="0.00" />
+              </label>
+
+              <label class="field">
+                <span>Note (optional)</span>
+                <input type="text" id="send-note" placeholder="e.g. Dinner split, Rent" maxlength="160" />
+              </label>
+
+              <div class="btn-pair">
+                <button type="button" class="btn btn-upi" id="btn-upi-pay">UPI PAY</button>
+                <button type="button" class="btn btn-primary" id="btn-send-money">SEND</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: RECEIVE & QR -->
+          <div id="tab-receive" class="tab-panel">
+            <h2>Receive Money</h2>
+            <p class="muted mb-12">Share your UPI QR code or bank details</p>
+
+            <div class="card receive-card">
+              <div class="qr-box">
+                <img id="receive-qr-img" alt="UPI Payment QR Code" />
+              </div>
+
+              <div class="receive-details">
+                <div class="detail-pill" id="receive-upi-text">UPI ID: -</div>
+                <div class="detail-sub" id="receive-acc-text">Account No: -</div>
+                <div class="detail-sub" id="receive-ifsc-text">IFSC Code: -</div>
+              </div>
+
+              <div class="btn-pair">
+                <button type="button" class="btn btn-primary" id="btn-copy-upi">Copy UPI ID</button>
+                <button type="button" class="btn btn-secondary" id="btn-copy-acc">Copy Acc Details</button>
+              </div>
+
+              <div class="qr-customizer">
+                <p class="small-label">Optional: Embed Amount & Note in QR</p>
+                <div class="qr-inputs">
+                  <input type="number" id="qr-amount" step="0.01" min="0.01" placeholder="Amount (₹)" />
+                  <input type="text" id="qr-note" placeholder="Note" maxlength="60" />
+                </div>
+                <button type="button" class="btn btn-ghost btn-block" id="btn-refresh-qr">Update QR Code</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: TRANSACTIONS HISTORY -->
+          <div id="tab-history" class="tab-panel">
+            <h2>Transaction History</h2>
+
+            <div class="search-bar">
+              <input type="text" id="tx-search-input" placeholder="Search TXN ID, UPI ref, or note..." />
+              <button type="button" class="btn btn-primary" id="btn-tx-search">Search</button>
+            </div>
+
+            <div class="filter-chips" id="tx-filter-chips">
+              <button type="button" class="chip active" data-type="ALL">All</button>
+              <button type="button" class="chip" data-type="SEND">Sent</button>
+              <button type="button" class="chip" data-type="RECEIVE">Received</button>
+              <button type="button" class="chip" data-type="DEPOSIT">Deposits</button>
+              <button type="button" class="chip" data-type="WITHDRAW">Withdrawals</button>
+            </div>
+
+            <div id="all-tx-list" class="tx-list"></div>
+          </div>
+
+          <!-- TAB: PROFILE -->
+          <div id="tab-profile" class="tab-panel">
+            <h2>Account & Profile</h2>
+
+            <div class="card profile-hero">
+              <div class="avatar-circle" id="profile-avatar">U</div>
+              <div class="profile-info">
+                <h3 id="profile-name">User Name</h3>
+                <p id="profile-email" class="muted">user@demo.com</p>
+                <p id="profile-phone" class="muted">9876543210</p>
+                <p id="profile-upi" class="upi-highlight">UPI: -</p>
+                <p id="profile-bank" class="bank-highlight">Acc: - | IFSC: -</p>
+              </div>
+            </div>
+
+            <div class="card menu-list">
+              <button type="button" class="menu-item" id="btn-edit-profile">
+                <span>Edit Profile & UPI ID</span>
+                <span>›</span>
+              </button>
+              <button type="button" class="menu-item" id="btn-change-password">
+                <span>Account Security & Password</span>
+                <span>›</span>
+              </button>
+              <button type="button" class="menu-item" id="btn-app-info">
+                <span>Simulated Banking Info & Rules</span>
+                <span>›</span>
+              </button>
+              <button type="button" class="menu-item danger" id="btn-logout">
+                <span>Log Out</span>
+                <span>›</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+          <button type="button" class="nav-item active" data-tab="tab-home">
+            <span class="nav-ico">⌂</span>
+            <span>Home</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="tab-send">
+            <span class="nav-ico">↗</span>
+            <span>Send</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="tab-receive">
+            <span class="nav-ico">⊞</span>
+            <span>Receive</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="tab-history">
+            <span class="nav-ico">☰</span>
+            <span>History</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="tab-profile">
+            <span class="nav-ico">☺</span>
+            <span>Profile</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- MODAL OVERLAY -->
+      <div id="modal-backdrop" class="modal-backdrop hidden">
+        <div class="modal-box" role="dialog" aria-modal="true">
+          <div class="modal-header">
+            <h3 id="modal-title">Modal</h3>
+            <button type="button" class="modal-close" id="modal-close-btn">✕</button>
+          </div>
+          <div id="modal-body" class="modal-body"></div>
+          <div id="modal-footer" class="modal-footer"></div>
+        </div>
+      </div>
+
+      <!-- TOAST SNACKBAR -->
+      <div id="toast" class="toast hidden"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
